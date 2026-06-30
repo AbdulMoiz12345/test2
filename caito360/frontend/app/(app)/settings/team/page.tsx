@@ -40,14 +40,14 @@ export default function TeamPage() {
   return (
     <div className="flex flex-col h-full overflow-hidden">
       <Topbar title="Team" />
-      <div className="flex-1 overflow-y-auto p-6">
+      <div className="flex-1 overflow-y-auto p-4 sm:p-6">
         <RoleGate capability="manage_users" fallback={
           <div className="flex items-center gap-3 p-4 border border-[#eaf0f5] rounded bg-[#F5F8FA] text-[#8a96a8] text-sm">
             <Shield className="w-4 h-4 flex-shrink-0" />
             You don&apos;t have permission to manage team members.
           </div>
         }>
-          <div className="flex items-center justify-between mb-6">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
             <div>
               <h2 className="text-[#061F4A] font-semibold mb-0.5">Team Members</h2>
               <p className="text-[#8a96a8] text-xs">{active.length} active · {invited.length} pending</p>
@@ -59,8 +59,8 @@ export default function TeamPage() {
           </div>
 
           {/* Members table */}
-          <div className="border border-[#eaf0f5] rounded overflow-hidden mb-6">
-            <table className="w-full">
+          <div className="border border-[#eaf0f5] rounded overflow-x-auto mb-6">
+            <table className="w-full min-w-[640px]">
               <thead>
                 <tr className="border-b border-[#eaf0f5]">
                   {['Member', 'Role', 'Department', 'Last active', 'Status', ''].map(h => (
@@ -98,7 +98,7 @@ export default function TeamPage() {
                       </span>
                     </td>
                     <td className="px-4 py-3">
-                      <button className="p-1.5 text-[#8a96a8] hover:text-[#061F4A] opacity-0 group-hover:opacity-100 transition-all">
+                      <button className="p-1.5 text-[#8a96a8] hover:text-[#061F4A] opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-all">
                         <MoreHorizontal className="w-3.5 h-3.5" />
                       </button>
                     </td>
@@ -112,8 +112,8 @@ export default function TeamPage() {
           {invited.length > 0 && (
             <div>
               <h3 className="text-[#8a96a8] text-xs font-medium uppercase tracking-wide mb-3">Pending Invitations</h3>
-              <div className="border border-[#eaf0f5] rounded overflow-hidden">
-                <table className="w-full">
+              <div className="border border-[#eaf0f5] rounded overflow-x-auto">
+                <table className="w-full min-w-[480px]">
                   <tbody>
                     {invited.map(user => (
                       <tr key={user.id} className="border-b border-[#eaf0f5] last:border-0">

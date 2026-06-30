@@ -33,7 +33,7 @@ export default function DocumentDetailPage() {
   return (
     <div className="flex flex-col h-full overflow-hidden">
       <Topbar title="Document Detail" />
-      <div className="flex-1 overflow-y-auto p-6">
+      <div className="flex-1 overflow-y-auto p-4 sm:p-6">
         <button onClick={() => router.back()} className="flex items-center gap-1.5 text-[#8a96a8] hover:text-[#061F4A] text-sm mb-6 transition-colors">
           <ArrowLeft className="w-4 h-4" />
           Back to Documents
@@ -54,7 +54,7 @@ export default function DocumentDetailPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 mb-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
             {[
               ['Department', doc.department],
               ['Visibility', doc.visibility],

@@ -50,7 +50,7 @@ export default function BillingPage() {
   return (
     <div className="flex flex-col h-full overflow-hidden">
       <Topbar title="Billing" />
-      <div className="flex-1 overflow-y-auto p-6">
+      <div className="flex-1 overflow-y-auto p-4 sm:p-6">
         <RoleGate capability="manage_billing" fallback={
           <div className="flex items-center gap-3 p-4 border border-[#eaf0f5] rounded bg-[#F5F8FA] text-[#8a96a8] text-sm">
             <Shield className="w-4 h-4 flex-shrink-0" />
@@ -70,7 +70,7 @@ export default function BillingPage() {
                   {me.plan.name}
                 </span>
               </div>
-              <div className="grid grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 {[
                   { label: 'Documents', used: me.usage.documents, max: me.plan.maxDocuments },
                   { label: 'Questions', used: me.usage.questions, max: me.plan.maxQuestions },
@@ -98,7 +98,7 @@ export default function BillingPage() {
             {/* Plan selection */}
             <div>
               <h3 className="text-[#061F4A] text-sm font-semibold mb-4">Change plan</h3>
-              <div className="grid grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 {plans.map(plan => {
                   const isCurrent = plan.id === currentPlanId
                   return (
@@ -155,8 +155,8 @@ export default function BillingPage() {
             {/* Invoice history */}
             <div>
               <h3 className="text-[#061F4A] text-sm font-semibold mb-4">Invoice history</h3>
-              <div className="border border-[#eaf0f5] rounded overflow-hidden">
-                <table className="w-full">
+              <div className="border border-[#eaf0f5] rounded overflow-x-auto">
+                <table className="w-full min-w-[560px]">
                   <thead>
                     <tr className="border-b border-[#eaf0f5]">
                       {['Invoice', 'Date', 'Amount', 'Status', ''].map(h => (

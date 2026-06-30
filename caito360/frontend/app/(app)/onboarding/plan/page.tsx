@@ -14,7 +14,7 @@ export default function PlanPage() {
   const [selected, setSelected] = useState('growth')
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] flex flex-col items-center justify-center p-8">
+    <div className="min-h-screen bg-[#FFFFFF] flex flex-col items-center justify-center p-4 sm:p-8">
       <div className="w-full max-w-3xl">
         <div className="text-center mb-10">
           <div className="inline-flex items-center gap-2 mb-6">
@@ -27,7 +27,7 @@ export default function PlanPage() {
           <p className="text-[#8a96a8] text-sm">Start with a 14-day free trial. No credit card required.</p>
         </div>
 
-        <div className="grid grid-cols-3 gap-4 mb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
           {plans.map(plan => (
             <div
               key={plan.id}

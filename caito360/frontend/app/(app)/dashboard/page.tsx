@@ -47,10 +47,10 @@ export default function DashboardPage() {
   return (
     <div className="flex flex-col h-full overflow-hidden">
       <Topbar title="Dashboard" />
-      <div className="flex-1 overflow-y-auto p-6">
+      <div className="flex-1 overflow-y-auto p-4 sm:p-6">
 
         {/* Usage bars — always shown */}
-        <div className="grid grid-cols-3 gap-4 mb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
           {usageBars.map(({ label, used, max }) => (
             <div key={label} className="bg-[#F5F8FA] border border-[#eaf0f5] rounded p-4">
               <div className="flex justify-between items-baseline mb-2">
@@ -139,8 +139,8 @@ export default function DashboardPage() {
                 <h2 className="text-[#061F4A] text-sm font-semibold">Recent Documents</h2>
                 <Link href="/documents" className="text-[#14B8C8] text-xs hover:underline">View all →</Link>
               </div>
-              <div className="border border-[#eaf0f5] rounded overflow-hidden">
-                <table className="w-full">
+              <div className="border border-[#eaf0f5] rounded overflow-x-auto">
+                <table className="w-full min-w-[640px]">
                   <thead>
                     <tr className="border-b border-[#eaf0f5]">
                       {['Filename', 'Type', 'Department', 'Status', 'Uploaded'].map(h => (

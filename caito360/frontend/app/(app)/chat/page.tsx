@@ -1,7 +1,7 @@
 'use client'
 export const dynamic = 'force-dynamic'
 import { useEffect, useState, useRef } from 'react'
-import { Plus, MessageSquare } from 'lucide-react'
+import { Plus, MessageSquare, Menu, X } from 'lucide-react'
 import { api } from '@/lib/api'
 import { Topbar } from '@/components/layout/Topbar'
 import { ChatInput } from '@/components/chat/ChatInput'
@@ -17,6 +17,7 @@ export default function ChatPage() {
   const [streaming, setStreaming] = useState(false)
   const [streamingMsg, setStreamingMsg] = useState<Message | null>(null)
   const [activeConv, setActiveConv] = useState<string | null>(null)
+  const [convListOpen, setConvListOpen] = useState(false)
   const bottomRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -36,6 +37,7 @@ export default function ChatPage() {
     setActiveConv(id)
     setMessages([])
     setStreamingMsg(null)
+    setConvListOpen(false)
     const data = await api.getConversation(id)
     setMessages(data.messages as Message[])
   }
@@ -87,19 +89,29 @@ export default function ChatPage() {
     setActiveConv(newConv.id)
     setMessages([])
     setStreamingMsg(null)
+    setConvListOpen(false)
   }
 
   return (
     <div className="flex flex-col h-full overflow-hidden">
       <Topbar title="Chat" />
-      <div className="flex flex-1 overflow-hidden">
+      <div className="flex flex-1 overflow-hidden relative">
+        {/* Mobile overlay backdrop for conversation list */}
+        {convListOpen && (
+          <div className="fixed inset-0 bg-black/50 z-30 md:hidden" onClick={() => setConvListOpen(false)} aria-hidden="true" />
+        )}
+
         {/* Conversation list */}
-        <aside className="w-56 border-r border-[#eaf0f5] flex flex-col flex-shrink-0">
-          <div className="p-3 border-b border-[#eaf0f5]">
+        <aside className={`fixed md:static top-14 md:top-0 left-0 bottom-0 z-40 w-64 md:w-56 border-r border-[#eaf0f5] bg-white flex flex-col flex-shrink-0 transition-transform duration-200
+          ${convListOpen ? 'translate-x-0' : '-translate-x-full'} md:translate-x-0`}>
+          <div className="p-3 border-b border-[#eaf0f5] flex items-center gap-2">
             <button onClick={handleNewChat}
-              className="w-full flex items-center gap-2 px-3 py-2 bg-[#14B8C8] hover:bg-[#109CAA] text-white text-xs font-medium rounded transition-colors">
+              className="flex-1 flex items-center gap-2 px-3 py-2 bg-[#14B8C8] hover:bg-[#109CAA] text-white text-xs font-medium rounded transition-colors">
               <Plus className="w-3.5 h-3.5" />
               New Chat
+            </button>
+            <button onClick={() => setConvListOpen(false)} className="md:hidden p-2 text-[#8a96a8]">
+              <X className="w-4 h-4" />
             </button>
           </div>
           <div className="flex-1 overflow-y-auto py-2">
@@ -115,8 +127,15 @@ export default function ChatPage() {
         </aside>
 
         {/* Chat area */}
-        <div className="flex-1 flex flex-col overflow-hidden">
-          <div className="flex-1 overflow-y-auto p-6">
+        <div className="flex-1 flex flex-col overflow-hidden min-w-0">
+          <div className="md:hidden flex items-center gap-2 px-4 py-2 border-b border-[#eaf0f5]">
+            <button onClick={() => setConvListOpen(true)}
+              className="flex items-center gap-1.5 text-xs text-[#5B677A] px-2 py-1 rounded hover:bg-[#eaf0f5]">
+              <Menu className="w-3.5 h-3.5" />
+              Conversations
+            </button>
+          </div>
+          <div className="flex-1 overflow-y-auto p-4 sm:p-6">
             {messages.length === 0 && !streamingMsg ? (
               <EmptyState
                 icon={<MessageSquare className="w-full h-full" />}

@@ -91,10 +91,10 @@ export default function DocumentsPage() {
   return (
     <div className="flex flex-col h-full overflow-hidden">
       <Topbar title="Documents" />
-      <div className="flex-1 overflow-y-auto p-6">
+      <div className="flex-1 overflow-y-auto p-4 sm:p-6">
         {/* Header */}
-        <div className="flex items-center justify-between mb-6">
-          <div className="flex items-center gap-3">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
+          <div className="flex items-center gap-3 flex-wrap">
             <select value={statusFilter} onChange={e => setStatusFilter(e.target.value)}
               className="bg-[#F5F8FA] border border-[#eaf0f5] rounded px-3 py-1.5 text-xs text-[#061F4A] focus:outline-none focus:border-[#14B8C8]/50">
               <option value="all">All status</option>
@@ -134,8 +134,8 @@ export default function DocumentsPage() {
             }
           />
         ) : (
-          <div className="border border-[#eaf0f5] rounded overflow-hidden">
-            <table className="w-full">
+          <div className="border border-[#eaf0f5] rounded overflow-x-auto">
+            <table className="w-full min-w-[800px]">
               <thead>
                 <tr className="border-b border-[#eaf0f5]">
                   {['Filename', 'Type', 'Visibility', 'Department', 'Pages', 'Status', 'Uploaded', ''].map(h => (
@@ -167,7 +167,7 @@ export default function DocumentsPage() {
                     <td className="px-4 py-3"><StatusBadge status={doc.status} /></td>
                     <td className="px-4 py-3 text-[#8a96a8] text-xs font-mono">{timeAgo(doc.uploadedAt)}</td>
                     <td className="px-4 py-3">
-                      <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <div className="flex items-center gap-1 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
                         <Link href={`/documents/${doc.id}`}>
                           <button className="p-1.5 text-[#8a96a8] hover:text-[#061F4A] rounded hover:bg-[#eaf0f5]">
                             <Eye className="w-3.5 h-3.5" />

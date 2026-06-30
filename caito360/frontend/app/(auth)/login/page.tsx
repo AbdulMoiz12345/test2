@@ -69,7 +69,7 @@ export default function LoginPage() {
       </div>
 
       {/* Right form panel */}
-      <div className="flex-1 flex items-center justify-center p-8">
+      <div className="flex-1 flex items-center justify-center p-4 sm:p-8">
         <div className="w-full max-w-sm fade-in">
           {/* Mobile logo */}
           <div className="lg:hidden flex items-center gap-2 mb-8">
