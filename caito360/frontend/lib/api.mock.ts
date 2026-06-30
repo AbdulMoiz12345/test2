@@ -1,8 +1,9 @@
 import { mockMe, mockDocuments, mockInsights, mockChatResponse, mockConversations, mockConversationMessages, mockUsers } from './mock-api'
+import type { ApiClient } from './api-types'
 
 const delay = (ms: number) => new Promise(r => setTimeout(r, ms))
 
-export const api = {
+export const mockApi: ApiClient = {
   async getMe() {
     await delay(100)
     return mockMe
@@ -23,7 +24,18 @@ export const api = {
   async getDocumentStatus(id: string) {
     await delay(500)
     const doc = mockDocuments.find(d => d.id === id)
-    return doc ? { ...doc, status: 'ready' as const } : { id, status: 'ready' as const, filename: 'Uploaded_Document.pdf', pageCount: 12 }
+    return doc
+      ? { ...doc, status: 'ready' as const }
+      : {
+          id,
+          status: 'ready' as const,
+          filename: 'Uploaded_Document.pdf',
+          docType: 'report',
+          department: 'general',
+          visibility: 'tenant',
+          uploadedAt: new Date().toISOString(),
+          pageCount: 12,
+        }
   },
   async getUploadUrl(filename: string) {
     await delay(300)
